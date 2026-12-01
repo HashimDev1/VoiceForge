@@ -38,9 +38,38 @@ LANG_NAMES = {
 def transcribe_with_faster_whisper(audio_path, force_language=None):
     from faster_whisper import WhisperModel
 
-    # Use 'small' model by default for high accuracy multilingual & Indic transcription
+    # Keep the accurate default, but let constrained machines use a smaller model
+    # when the requested model cannot be loaded.
     model_size = os.environ.get("WHISPER_MODEL_SIZE", "small")
-    model = WhisperModel(model_size, device="cpu", compute_type="int8")
+    fallback_sizes = {
+        "large-v3": ["medium", "small", "base", "tiny"],
+        "large-v2": ["medium", "small", "base", "tiny"],
+        "large": ["medium", "small", "base", "tiny"],
+        "medium": ["small", "base", "tiny"],
+        "small": ["base", "tiny"],
+        "base": ["tiny"],
+    }
+    attempted_sizes = []
+    model = None
+    candidates = [model_size, *fallback_sizes.get(model_size, [])]
+    for candidate_size in candidates:
+        attempted_sizes.append(candidate_size)
+        try:
+            model = WhisperModel(candidate_size, device="cpu", compute_type="int8")
+            if candidate_size != model_size:
+                print(
+                    f"Whisper model '{model_size}' could not be loaded; using '{candidate_size}' instead.",
+                    file=sys.stderr,
+                )
+            break
+        except Exception as ex:
+            if candidate_size == candidates[-1]:
+                raise RuntimeError(
+                    f"Could not load a Whisper model (tried {', '.join(attempted_sizes)}): {ex}"
+                ) from ex
+
+    if model is None:
+        raise RuntimeError(f"Could not load a Whisper model (tried {', '.join(attempted_sizes)}).")
 
     # If force_language is 'auto' or empty, pass None for automatic detection
     lang_param = None
