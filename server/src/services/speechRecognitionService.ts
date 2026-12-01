@@ -658,7 +658,7 @@ export class SpeechRecognitionService {
               'asr_transcription',
               isDecodeError
                 ? 'The uploaded audio stream is corrupted or unreadable.'
-                : 'Local speech recognition engine failed to process this file.',
+                : `Local speech recognition failed: ${sanitized || 'the engine could not process this file.'}`,
               { provider: 'local', causeDetail: sanitized }
             )
           );

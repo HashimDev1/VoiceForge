@@ -897,7 +897,9 @@ export const CaptionsStudio: React.FC = () => {
     const a = document.createElement('a');
     a.href = url;
     a.download = filename;
+    document.body.appendChild(a);
     a.click();
+    a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
@@ -1027,7 +1029,7 @@ export const CaptionsStudio: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2">
             <a
-              href={renderResult.videoUrl}
+              href={`${renderResult.videoUrl}?download=1`}
               download={renderResult.filename}
               className="flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow transition cursor-pointer active:scale-95"
             >

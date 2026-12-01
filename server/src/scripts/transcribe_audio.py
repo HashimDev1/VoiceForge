@@ -40,7 +40,7 @@ def transcribe_with_faster_whisper(audio_path, force_language=None):
 
     # Keep the accurate default, but let constrained machines use a smaller model
     # when the requested model cannot be loaded.
-    model_size = os.environ.get("WHISPER_MODEL_SIZE", "small")
+    model_size = os.environ.get("WHISPER_MODEL_SIZE", "base")
     fallback_sizes = {
         "large-v3": ["medium", "small", "base", "tiny"],
         "large-v2": ["medium", "small", "base", "tiny"],

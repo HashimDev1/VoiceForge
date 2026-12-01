@@ -394,9 +394,14 @@ router.get('/videos/:filename', async (req: Request, res: Response) => {
       return res.status(404).json({ success: false, error: 'Captioned video not found.' });
     }
     const stat = await fs.promises.stat(filePath);
+    const download = req.query.download === '1';
     const range = req.headers.range;
     res.setHeader('Accept-Ranges', 'bytes');
     res.setHeader('Content-Type', 'video/mp4');
+    res.setHeader('Cache-Control', 'private, no-store');
+    if (download) {
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    }
     if (range) {
       const [startText, endText] = range.replace(/bytes=/, '').split('-');
       const start = Number(startText);
