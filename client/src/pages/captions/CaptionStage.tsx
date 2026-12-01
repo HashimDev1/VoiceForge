@@ -553,13 +553,28 @@ export const CaptionStage: React.FC<CaptionStageProps> = ({
 
   const isRtl = settings.preset.startsWith('urdu_');
 
-  // Aspect ratio class
-  const aspectClass =
+  // Keep the preview canvas at the selected ratio. A full-width portrait canvas
+  // was being capped only by height, which stretched the editing surface into a
+  // wide rectangle and left black side bars around vertical footage.
+  const stageDimensions: React.CSSProperties =
     settings.aspectRatio === '9:16'
-      ? 'aspect-[9/16] max-h-[580px]'
+      ? {
+          width: 'auto',
+          height: 'min(78vh, 580px)',
+          maxWidth: '100%',
+          aspectRatio: '9 / 16'
+        }
       : settings.aspectRatio === '1:1'
-      ? 'aspect-square max-h-[540px]'
-      : 'aspect-video max-h-[540px]';
+      ? {
+          width: 'min(100%, 580px)',
+          maxHeight: '580px',
+          aspectRatio: '1 / 1'
+        }
+      : {
+          width: '100%',
+          maxHeight: '580px',
+          aspectRatio: '16 / 9'
+        };
 
   // Scaled typography calculations matching canvas preview dimensions (reference 1080p canvas)
   const scaleRatio = Math.max(0.25, Math.min(1.0, stageHeight / 1080));
@@ -683,13 +698,14 @@ export const CaptionStage: React.FC<CaptionStageProps> = ({
       </div>
 
       {/* Main Video Viewport Canvas */}
-      <div className="relative mx-auto flex w-full items-center justify-center overflow-hidden rounded-xl bg-black">
+      <div className="relative mx-auto flex w-full items-center justify-center overflow-visible">
         <div
           ref={stageContainerRef}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className={`relative mx-auto flex w-full items-center justify-center overflow-hidden bg-black select-none ${aspectClass}`}
+          className="relative mx-auto flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black shadow-[0_18px_50px_rgba(15,23,42,0.22)] select-none"
+          style={stageDimensions}
         >
           {/* Real Video Element */}
           <video
