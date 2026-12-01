@@ -1,0 +1,7 @@
+kokoro-onnx==0.6.1
+edge-tts==7.3.1
+faster-whisper==1.2.1
+numpy>=1.26,<3
+soundfile==0.14.0
+Pillow>=10.0
+yt-dlp
