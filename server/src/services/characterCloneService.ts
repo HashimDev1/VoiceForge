@@ -5,6 +5,7 @@ import { Voice, VoiceCategory } from '../../../shared/src/types';
 import { VoiceStorageService } from './voiceStorageService';
 import { ProjectService } from './projectService';
 import { logger } from '../utils/logger';
+import { getPythonExecutable } from '../utils/pythonRuntime';
 
 export interface CloneCharacterOptions {
   title: string;
@@ -82,7 +83,7 @@ export class CharacterCloneService {
     };
 
     const pyOutput = await new Promise<string>((resolve, reject) => {
-      const py = spawn('python', [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
+      const py = spawn(getPythonExecutable(), [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
       let stdout = '';
       let stderr = '';
 

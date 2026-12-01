@@ -13,7 +13,6 @@ import {
   Layers, 
   Sun, 
   Moon,
-  Video,
   Subtitles,
   ShieldCheck
 } from 'lucide-react';
@@ -52,25 +51,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   // Core production service cards
   const capabilities: CapabilityItem[] = [
-    // 1. Video Editor (CapCut Desktop Studio)
-    {
-      id: 'video-editor',
-      label: 'Video Editor',
-      badge: 'PRO',
-      targetTab: 'video-editor',
-      renderIllustration: () => (
-        <div className="relative w-12 h-12 flex items-center justify-center">
-          <div className="w-10 h-10 rounded-xl bg-black dark:bg-white text-white dark:text-black p-0.5 shadow-sm flex items-center justify-center">
-            <Video className="w-5 h-5" />
-          </div>
-          <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-xs">
-            <Sparkles className="w-3 h-3" />
-          </div>
-        </div>
-      )
-    },
-
-    // 2. Caption Studio (86 Motion Subtitle Looks)
+    // Caption Studio (86 Motion Subtitle Looks)
     {
       id: 'captions',
       label: 'Caption Studio',

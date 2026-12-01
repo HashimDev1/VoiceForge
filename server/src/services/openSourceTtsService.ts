@@ -5,6 +5,7 @@ import { Voice } from '../../../shared/src/types';
 import { logger } from '../utils/logger';
 import { FFmpegHelper } from '../utils/ffmpegHelper';
 import { VoiceStorageService } from './voiceStorageService';
+import { getPythonExecutable } from '../utils/pythonRuntime';
 
 export interface OpenSourceTtsOptions {
   text: string;
@@ -669,7 +670,7 @@ export class OpenSourceTtsService {
       logger.info(`[MultilingualClonedVoice] Synthesizing "${text.trim().slice(0, 35)}..." via native neural voice ${targetEdgeVoice} (rate: ${rate})`);
 
       const resultOutput = await new Promise<string>((resolve, reject) => {
-        const py = spawn('python', [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
+        const py = spawn(getPythonExecutable(), [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
         let stdout = '';
         let stderr = '';
 
@@ -744,7 +745,7 @@ export class OpenSourceTtsService {
       logger.info(`[KokoroStudio] Synthesizing "${text.trim().slice(0, 35)}..." using voice kokoro_${voice} (speed: ${effectiveSpeed.toFixed(2)}x)`);
 
       const resultOutput = await new Promise<string>((resolve, reject) => {
-        const py = spawn('python', [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
+        const py = spawn(getPythonExecutable(), [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
         let stdout = '';
         let stderr = '';
 
@@ -830,7 +831,7 @@ export class OpenSourceTtsService {
       logger.info(`[EdgeTTS] Synthesizing "${text.trim().slice(0, 35)}..." using voice ${voice} (rate: ${rate}, pitch: ${pitch})`);
 
       const resultOutput = await new Promise<string>((resolve, reject) => {
-        const py = spawn('python', [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
+        const py = spawn(getPythonExecutable(), [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
         let stdout = '';
         let stderr = '';
 

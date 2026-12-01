@@ -15,10 +15,8 @@ import audioRoutes from './routes/audioRoutes';
 import asrRoutes from './routes/asrRoutes';
 import captionRoutes from './routes/captionRoutes';
 import translationRoutes from './routes/translationRoutes';
-import videoEditorRoutes from './routes/videoEditorRoutes';
 import { ProjectService } from './services/projectService';
 import { VoiceTranslationStorageService } from './services/voiceTranslationStorageService';
-import { VideoEditorService } from './services/videoEditorService';
 
 const app = express();
 
@@ -28,7 +26,6 @@ app.set('trust proxy', 1);
 // Storage Initialization
 ProjectService.initStorage();
 VoiceTranslationStorageService.initStorage();
-VideoEditorService.initStorage();
 
 // Periodic temporary storage cleanup (every 6 hours)
 setInterval(() => {
@@ -71,7 +68,6 @@ app.use('/api', audioRoutes);
 app.use('/api', asrRoutes);
 app.use('/api/captions', captionRoutes);
 app.use('/api/translation', translationRoutes);
-app.use('/api/editor', videoEditorRoutes);
 
 // Always return JSON 404 for unmatched /api/* routes (never Express HTML <!DOCTYPE html>)
 app.use('/api', (req, res) => {

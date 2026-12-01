@@ -7,6 +7,7 @@ import { logger } from '../utils/logger';
 import { FishAudioService } from './fishAudioService';
 import { FFmpegHelper } from '../utils/ffmpegHelper';
 import { TranslationEngineService } from './translationEngineService';
+import { getPythonExecutable } from '../utils/pythonRuntime';
 
 const execFileAsync = util.promisify(execFile);
 
@@ -162,7 +163,7 @@ export class NeuralTtsHelper {
       logger.info(`Batch synthesizing ${payload.length} sentences with Edge-TTS asyncio worker...`);
 
       const pyOutput = await new Promise<string>((resolve, reject) => {
-        const py = spawn('python', [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
+        const py = spawn(getPythonExecutable(), [scriptPath], { stdio: ['pipe', 'pipe', 'pipe'] });
         let stdout = '';
         let stderr = '';
 

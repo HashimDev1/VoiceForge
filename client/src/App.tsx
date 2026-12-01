@@ -13,7 +13,6 @@ import { History } from './pages/History';
 import { Settings } from './pages/Settings';
 import { CloneVoiceStudio } from './pages/CloneVoiceStudio';
 import { CaptionsStudio } from './pages/CaptionsStudio';
-import { VideoEditorStudio } from './pages/VideoEditorStudio';
 import { MetadataCleanerStudio } from './pages/MetadataCleanerStudio';
 import { VoiceCloneModal } from './components/VoiceCloneModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -106,11 +105,10 @@ export function App() {
 
   return (
     <div
-      className={`bg-studio-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white transition-colors duration-300 ${activeTab === 'video-editor' ? 'h-screen overflow-hidden' : 'min-h-screen'
-        }`}
+      className="bg-studio-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white transition-colors duration-300 min-h-screen"
     >
-      {/* Sidebar Navigation (Desktop + Mobile Drawer) - Hidden on Dashboard & CapCut Fullscreen Video Editor */}
-      {activeTab !== 'dashboard' && activeTab !== 'video-editor' && (
+      {/* Sidebar Navigation (Desktop + Mobile Drawer) - Hidden on Dashboard */}
+      {activeTab !== 'dashboard' && (
         <Sidebar
           activeTab={activeTab}
           setActiveTab={setActiveTab}
@@ -128,12 +126,12 @@ export function App() {
 
       {/* Main Viewport Container */}
       <div
-        className={`transition-all duration-300 flex-1 flex flex-col ${activeTab === 'dashboard' || activeTab === 'video-editor'
+        className={`transition-all duration-300 flex-1 flex flex-col ${activeTab === 'dashboard'
             ? 'pl-0'
             : sidebarCollapsed
               ? 'md:pl-20'
               : 'md:pl-64'
-          } ${activeTab === 'video-editor' ? 'h-screen overflow-hidden' : ''}`}
+          }`}
       >
         {/* Top Navbar Header - Only displayed on the Script Studio page */}
         {activeTab === 'script-studio' && (
@@ -150,11 +148,9 @@ export function App() {
 
         {/* Main Tab Viewport */}
         <main
-          className={`flex-1 ${activeTab === 'video-editor'
-              ? 'p-0 overflow-hidden h-full flex flex-col'
-              : activeTab === 'dashboard'
-                ? 'p-3 sm:px-6 sm:py-4 flex items-center justify-center overflow-y-auto lg:overflow-hidden'
-                : 'p-4 sm:p-6 pb-28 md:pb-28 overflow-y-auto'
+          className={`flex-1 ${activeTab === 'dashboard'
+              ? 'p-3 sm:px-6 sm:py-4 flex items-center justify-center overflow-y-auto lg:overflow-hidden'
+              : 'p-4 sm:p-6 pb-28 md:pb-28 overflow-y-auto'
             }`}
         >
           {activeTab === 'dashboard' && (
@@ -167,15 +163,6 @@ export function App() {
               theme={theme}
               onToggleTheme={toggleTheme}
             />
-          )}
-
-          {activeTab === 'video-editor' && (
-            <ErrorBoundary>
-              <VideoEditorStudio
-                onOpenCaptionStudio={() => setActiveTab('captions')}
-                onExitEditor={() => setActiveTab('dashboard')}
-              />
-            </ErrorBoundary>
           )}
 
           {activeTab === 'captions' && (
@@ -306,12 +293,12 @@ export function App() {
         </main>
 
         {/* Mobile Navigation Bottom Bar */}
-        {activeTab !== 'dashboard' && activeTab !== 'video-editor' && (
+        {activeTab !== 'dashboard' && (
           <MobileNav activeTab={activeTab} setActiveTab={setActiveTab} />
         )}
 
-        {/* Persistent Bottom Audio Player Bar - Never shows on Dashboard or Video Editor */}
-        {currentUrl && isBottomBarVisible && activeTab !== 'dashboard' && activeTab !== 'video-editor' && (
+        {/* Persistent Bottom Audio Player Bar - Never shows on Dashboard */}
+        {currentUrl && isBottomBarVisible && activeTab !== 'dashboard' && (
           <div
             className={`fixed bottom-14 md:bottom-0 right-0 z-40 p-3 sm:p-4 transition-all duration-300 ${sidebarCollapsed
                 ? 'md:left-20'

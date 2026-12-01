@@ -17,7 +17,6 @@ import {
   Subtitles,
   Cpu,
   Film,
-  Video,
   Clapperboard,
   ShieldCheck
 } from 'lucide-react';
@@ -25,7 +24,6 @@ import { ApiHealthResponse } from '../../../shared/src/types';
 
 export type TabType =
   | 'dashboard'
-  | 'video-editor'
   | 'captions'
   | 'metadata-cleaner'
   | 'clone-voice'
@@ -71,7 +69,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onToggleTheme
 }) => {
   const serviceItems: NavItem[] = [
-    { id: 'video-editor', label: 'Video Editor', icon: Video },
     { id: 'captions', label: 'Caption Studio', icon: Subtitles },
     { id: 'metadata-cleaner', label: 'AI Metadata Cleaner', icon: ShieldCheck },
     { id: 'clone-voice', label: 'Clone Voice', icon: Sparkles },
