@@ -1,10 +1,20 @@
 import dotenv from 'dotenv';
 import path from 'path';
 
-// Load .env from project root or server folder
-dotenv.config({ path: path.resolve(process.cwd(), '.env') });
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+// Resolve environment files from both ts-node source paths and compiled dist paths.
+// In a compiled start, __dirname is deeper than it is during development, so the
+// previous relative paths could miss the project-root .env and silently disable
+// local cloud-provider fallbacks.
+const envFiles = [
+  path.resolve(process.cwd(), '.env'),
+  path.resolve(__dirname, '../../../.env'),
+  path.resolve(__dirname, '../../../../.env'),
+  path.resolve(__dirname, '../../../../../.env'),
+  path.resolve(__dirname, '../../.env')
+];
+for (const envFile of new Set(envFiles)) {
+  dotenv.config({ path: envFile });
+}
 
 export type AsrProviderId = 'local' | 'groq' | 'openai' | 'fish_audio';
 
